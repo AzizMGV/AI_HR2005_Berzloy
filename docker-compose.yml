@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  resume-matcher:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: resume-matcher
+    ports:
+      - "7860:7860"  # Gradio
+      - "8000:8000"  # FastAPI
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./models_cache:/app/models_cache
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    command: python -m src.api.gradio_app

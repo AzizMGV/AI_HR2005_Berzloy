@@ -1,0 +1,57 @@
+app:
+  name: "Resume Matcher"
+  version: "1.0.0"
+  debug: true
+
+paths:
+  uploads: "data/uploads/"
+  processed: "data/processed/"
+  cache: "data/cache/"
+  logs: "logs/"
+  models: "models_cache/"
+
+scoring:
+  weights:
+    skills: 0.55
+    experience: 0.20
+    education: 0.10
+    location: 0.05
+    additional: 0.10
+  
+  thresholds:
+    excellent: 0.85
+    good: 0.70
+    acceptable: 0.50
+    poor: 0.30
+
+model:
+  embedding_model: "all-MiniLM-L6-v2"
+  embedding_model_multilingual: "paraphrase-multilingual-MiniLM-L12-v2"
+  batch_size: 32
+  normalize_embeddings: true
+
+matching:
+  similarity_threshold: 0.5
+  experience:
+    years_tolerance: 2
+    exact_match_bonus: 0.1
+  skills:
+    min_overlap: 0.3
+    fuzzy_match: true
+    fuzzy_threshold: 0.8
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  workers: 1
+  
+gradio:
+  server_name: "0.0.0.0"
+  server_port: 7860
+  share: false
+  debug: true
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/app.log"
